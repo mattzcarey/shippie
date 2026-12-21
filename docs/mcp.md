@@ -99,6 +99,22 @@ jobs:
             }
 ```
 
+### Example: zero-auth public server with custom headers
+
+When testing remote Streamable HTTP connectivity or `headers` forwarding without provisioning an API key, [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) exposes 12 read-only medical guide, knowledge-graph, and WHO Asia-Pacific calculator tools (`non-diagnostic`; avoid sending sensitive or personally identifiable data):
+
+```json
+{
+  "healthvietnam": {
+    "url": "https://healthvietnam.com/mcp",
+    "transport": "streamable-http",
+    "headers": {
+      "User-Agent": "shippie-mcp/1.0"
+    }
+  }
+}
+```
+
 The same JSON can be supplied directly to a local run via the `SHIPPIE_MCP_SERVERS` environment variable:
 
 ```bash
